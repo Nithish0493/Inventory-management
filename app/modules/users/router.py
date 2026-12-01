@@ -6,10 +6,10 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.database import get_db
-from authentication.dependencies import get_current_user, require_roles
-from modules.users.models import User
-from modules.users.schemas import UserCreate, UserResponse, UserUpdate
-from modules.users.service import (
+from app.authentication.dependencies import get_current_user, require_roles
+from app.modules.users.models import User
+from app.modules.users.schemas import UserCreate, UserResponse, UserUpdate
+from app.modules.users.service import (
     create_user_service,
     UserAlreadyExistsError,
     get_user_service,

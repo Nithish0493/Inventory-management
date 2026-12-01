@@ -6,11 +6,11 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.database import get_db
-from authentication.dependencies import get_current_user, require_roles
-from modules.users.models import User
-from modules.partners.models import Supplier
-from modules.partners.schemas import SupplierCreate, SupplierResponse, SupplierUpdate
-from modules.partners.service import (
+from app.authentication.dependencies import get_current_user, require_roles
+from app.modules.users.models import User
+from app.modules.partners.models import Supplier
+from app.modules.partners.schemas import SupplierCreate, SupplierResponse, SupplierUpdate
+from app.modules.partners.service import (
     create_supplier_service,
     get_suppliers_service,
     get_supplier_service,

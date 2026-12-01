@@ -1,0 +1,283 @@
+/* Main page */
+.suppliers-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Page header */
+.suppliers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.suppliers-header h2 {
+    font-size: 24px;
+    color: #1e293b;
+}
+
+/* Add button */
+.add-supplier-button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-supplier-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Search */
+.suppliers-toolbar {
+    margin-bottom: 20px;
+}
+
+.suppliers-toolbar input {
+    width: 350px;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.suppliers-toolbar input:focus {
+    border-color: #2563eb;
+}
+
+/* Table container */
+.supplier-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 8px;
+}
+
+/* Table */
+.supplier-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.supplier-table th,
+.supplier-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.supplier-table th {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+}
+
+.supplier-table td {
+    color: #475569;
+}
+
+.supplier-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Status */
+.supplier-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.supplier-status.active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.supplier-status.inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Edit button */
+.supplier-edit-button {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.supplier-edit-button:hover {
+    background-color: #dbeafe;
+}
+
+/* Empty table */
+.no-suppliers {
+    text-align: center !important;
+    padding: 25px !important;
+    color: #64748b !important;
+}
+
+/* Form container */
+.supplier-form-container {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.supplier-form-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+/* Two-column form */
+.supplier-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Form fields */
+.supplier-form-container .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.supplier-form-container .form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.supplier-form-container .form-group input,
+.supplier-form-container .form-group select,
+.supplier-form-container .form-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.supplier-form-container .form-group input:focus,
+.supplier-form-container .form-group select:focus,
+.supplier-form-container .form-group textarea:focus {
+    border-color: #2563eb;
+}
+
+.supplier-form-container .form-group textarea {
+    resize: vertical;
+}
+
+/* Full-width field */
+.supplier-full-width {
+    grid-column: 1 / -1;
+}
+
+/* Form buttons */
+.supplier-form-container .form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.supplier-form-container .save-button,
+.supplier-form-container .cancel-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.supplier-form-container .save-button {
+    background-color: #2563eb;
+    color: white;
+}
+
+.supplier-form-container .save-button:hover {
+    background-color: #1d4ed8;
+}
+
+.supplier-form-container .cancel-button {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.supplier-form-container .cancel-button:hover {
+    background-color: #cbd5e1;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+
+    .suppliers-page {
+        padding: 15px;
+    }
+
+    .suppliers-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .supplier-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .supplier-full-width {
+        grid-column: auto;
+    }
+
+    .suppliers-toolbar input {
+        width: 100%;
+    }
+}
+
+.supplier-error {
+    color: #dc2626;
+    background-color: #fee2e2;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+
+.suppliers-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.suppliers-toolbar input {
+    flex: 1;
+}
+
+.suppliers-toolbar select {
+    min-width: 150px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+.supplier-error {
+    color: #dc2626;
+    margin: 12px 0;
+}

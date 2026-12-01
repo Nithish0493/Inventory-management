@@ -6,21 +6,21 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.database import get_db
-from authentication.dependencies import get_current_user, require_roles
-from modules.users.models import User
-from modules.history.models import (
+from app.authentication.dependencies import get_current_user, require_roles
+from app.modules.users.models import User
+from app.modules.history.models import (
     CustomerHistory,
     PriceHistory,
     StockHistory,
     UserHistory,
 )
-from modules.history.schemas import (
+from app.modules.history.schemas import (
     CustomerHistoryResponse,
     PriceHistoryResponse,
     StockHistoryResponse,
     UserHistoryResponse,
 )
-from modules.history.service import (
+from app.modules.history.service import (
     get_stock_history_service,
     get_stock_history_by_sku_service,
     get_price_history_service,

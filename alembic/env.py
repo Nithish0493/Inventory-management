@@ -1,24 +1,21 @@
 from pathlib import Path
 import sys
-import alembic_postgresql_enum
-from logging.config import fileConfig
-
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-
-from alembic import context
-from sqlalchemy.dialects import postgresql
-from app.database import engine, Base
-
-import tests.database_models
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import alembic_postgresql_enum
+from logging.config import fileConfig
 
+from sqlalchemy import engine_from_config
+from sqlalchemy import pool
+from alembic import context
+from sqlalchemy.dialects import postgresql
+
+from app.database import engine, Base
+import app.model_registry
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -41,7 +38,6 @@ target_metadata = Base.metadata
 # ... etc.
 
 
-
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
 
@@ -54,9 +50,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    database_url = engine.url.render_as_string(
-        hide_password=False
-    )
+    database_url = engine.url.render_as_string(hide_password=False)
 
     context.configure(
         url=database_url,
@@ -85,7 +79,6 @@ def run_migrations_online() -> None:
             target_metadata=target_metadata,
             compare_type=True,
             compare_server_default=True,
-            
         )
 
         with context.begin_transaction():

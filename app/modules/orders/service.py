@@ -8,13 +8,13 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
-from modules.users.models import User
-from modules.customers.models import Customer
-from modules.partners.models import Supplier
-from modules.inventory.models import Product
-from modules.orders.models import PurchaseItem, PurchaseOrder, SaleItem, SaleOrder
-from modules.history.models import StockHistory
-from modules.orders.schemas import (
+from app.modules.users.models import User
+from app.modules.customers.models import Customer
+from app.modules.partners.models import Supplier
+from app.modules.inventory.models import Product
+from app.modules.orders.models import PurchaseItem, PurchaseOrder, SaleItem, SaleOrder
+from app.modules.history.models import StockHistory
+from app.modules.orders.schemas import (
     PurchaseItemsDraftUpdate,
     PurchaseOrderCreate,
     PurchaseOrderDetailResponse,
@@ -100,7 +100,9 @@ def create_purchase_order_service(
             )
         db.add_all(purchase_items)
         db.commit()
+
         purchase_id = purchase_order.purchase_id
+        
     except HTTPException:
         db.rollback()
         raise
@@ -113,7 +115,7 @@ def create_purchase_order_service(
     except Exception:
         db.rollback()
         raise
-    return get_purchase_order_with_details(purchase_order.purchase_id, db)
+    return get_purchase_order_with_details(purchase_id, db)
 
 
 def update_purchase_order_service(

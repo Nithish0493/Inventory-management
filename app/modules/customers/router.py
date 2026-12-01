@@ -6,16 +6,16 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.database import get_db
-from authentication.dependencies import get_current_user, require_roles
-from modules.users.models import User
-from modules.customers.models import Customer
-from modules.customers.schemas import (
+from app.authentication.dependencies import get_current_user, require_roles
+from app.modules.users.models import User
+from app.modules.customers.models import Customer
+from app.modules.customers.schemas import (
     CustomerCreate,
     CustomerResponse,
     CustomerSearchResponse,
     CustomerUpdate,
 )
-from modules.customers.service import (
+from app.modules.customers.service import (
     create_customer_service,
     get_customers_service,
     search_customers_service,

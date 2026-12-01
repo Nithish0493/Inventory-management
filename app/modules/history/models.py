@@ -262,8 +262,15 @@ class UserHistory(Base):
         nullable=False,
     )
     action: Mapped[str] = mapped_column(record_action_enum, nullable=False)
-    old_data: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
-    new_data: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    old_data: Mapped[dict | None] = mapped_column(
+        JSONB(none_as_null=True),
+        nullable=True
+    )
+
+    new_data: Mapped[dict | None] = mapped_column(
+        JSONB(none_as_null=True),
+        nullable=True
+    )
     updated_by: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey("users.user_id"),
@@ -302,8 +309,15 @@ class CustomerHistory(Base):
         nullable=False,
     )
     action: Mapped[str] = mapped_column(record_action_enum, nullable=False)
-    old_data: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
-    new_data: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    old_data: Mapped[dict | None] = mapped_column(
+    JSONB(none_as_null=True),
+    nullable=True
+    )
+    
+    new_data: Mapped[dict | None] = mapped_column(
+        JSONB(none_as_null=True),
+        nullable=True
+    )
     updated_by: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey("users.user_id"),

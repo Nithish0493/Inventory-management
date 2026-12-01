@@ -8,15 +8,15 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
-from modules.users.models import User
-from modules.history.models import (
+from app.modules.users.models import User
+from app.modules.history.models import (
     CustomerHistory,
     PriceHistory,
     StockHistory,
     UserHistory,
 )
-from modules.inventory.models import Product
-from modules.history.schemas import (
+from app.modules.inventory.models import Product
+from app.modules.history.schemas import (
     CustomerHistoryResponse,
     PriceHistoryResponse,
     StockHistoryResponse,

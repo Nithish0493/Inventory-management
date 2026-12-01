@@ -8,10 +8,10 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
-from modules.users.models import User
-from modules.customers.models import Customer
-from modules.history.models import CustomerHistory
-from modules.customers.schemas import (
+from app.modules.users.models import User
+from app.modules.customers.models import Customer
+from app.modules.history.models import CustomerHistory
+from app.modules.customers.schemas import (
     CustomerCreate,
     CustomerResponse,
     CustomerSearchResponse,

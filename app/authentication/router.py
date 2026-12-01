@@ -7,11 +7,12 @@ from fastapi import APIRouter, Depends, HTTPException, Response, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
-from tests.database_models import User, RefreshToken
-from auth import LoginRequest, TokenResponse
-from security import REFRESH_TOKEN_EXPIRE_DAYS
-from dependencies import get_db
-from security import (
+from app.authentication.models import RefreshToken
+from app.modules.users.models import User
+from app.authentication.auth import LoginRequest, TokenResponse
+from app.authentication.security import REFRESH_TOKEN_EXPIRE_DAYS
+from app.authentication.dependencies import get_db
+from app.authentication.security import (
     verify_password,
     create_access_token,
     create_refresh_token,

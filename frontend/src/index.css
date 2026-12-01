@@ -1,0 +1,24 @@
+
+/* Apply these styles to all elements */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Overall page styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+
+/* React application root */
+
+#root {
+    min-height: 100vh;
+}

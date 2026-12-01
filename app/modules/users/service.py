@@ -8,10 +8,10 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
-from modules.users.models import User
-from modules.history.models import UserHistory
-from modules.users.schemas import UserCreate, UserResponse, UserUpdate
-from authentication.security import hash_password
+from app.modules.users.models import User
+from app.modules.history.models import UserHistory
+from app.modules.users.schemas import UserCreate, UserResponse, UserUpdate
+from app.authentication.security import hash_password
 
 
 class UserAlreadyExistsError(Exception):
@@ -67,6 +67,12 @@ def create_user_service(payload: UserCreate, db: Session, created_by: UUID):
 
     except IntegrityError as e:
         db.rollback()
+
+        print("ACTUAL DATABASE ERROR:", e.orig)
+
+        if hasattr(e.orig, "diag"):
+            print("FAILED CONSTRAINT:", e.orig.diag.constraint_name)
+
         raise UserAlreadyExistsError from e
 
     return get_user_with_audit(new_user.user_id, db)

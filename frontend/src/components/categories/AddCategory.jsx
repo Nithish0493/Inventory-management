@@ -1,0 +1,51 @@
+
+import { useState } from 'react';
+
+function AddCategory({ onAdd, onCancel }) {
+
+    const [categoryName, setCategoryName] = useState('');
+    const [description, setDescription] = useState('');
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        onAdd({
+            category_name: categoryName.trim(),
+            description: description.trim() || null
+        });
+    };
+
+    return (
+        <div className="category-form-container">
+            <h3>Add Category</h3>
+
+            <form onSubmit={handleSubmit}>
+                <label>Category Name</label>
+                <input
+                    type="text"
+                    value={categoryName}
+                    onChange={(event) => setCategoryName(event.target.value)}
+                    placeholder="Enter category name"
+                    required
+                    maxLength="100"
+                />
+
+                <label>Description</label>
+                <textarea
+                    value={description}
+                    onChange={(event) => setDescription(event.target.value)}
+                    placeholder="Enter description"
+                />
+
+                <div className="category-form-buttons">
+                    <button type="submit">Save Category</button>
+                    <button type="button" onClick={onCancel}>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    );
+}
+
+export default AddCategory;

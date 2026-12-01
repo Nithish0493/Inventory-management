@@ -1,0 +1,60 @@
+
+.history-page {
+    padding: 25px;
+}
+
+.history-page h2 {
+    margin-bottom: 8px;
+}
+
+.history-page p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.history-actions {
+    margin-bottom: 20px;
+}
+
+.history-actions input {
+    width: 320px;
+    max-width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+.history-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.history-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.history-table-container th,
+.history-table-container td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.history-table-container th {
+    background: #f1f5f9;
+    white-space: nowrap;
+}
+
+.history-table-container td {
+    min-width: 100px;
+}
+
+.history-json {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    max-width: 260px;
+}

@@ -6,10 +6,10 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.database import get_db
-from authentication.dependencies import get_current_user, require_roles
-from modules.users.models import User
-from modules.orders.models import PurchaseItem, PurchaseOrder, SaleItem, SaleOrder
-from modules.orders.schemas import (
+from app.authentication.dependencies import get_current_user, require_roles
+from app.modules.users.models import User
+from app.modules.orders.models import PurchaseItem, PurchaseOrder, SaleItem, SaleOrder
+from app.modules.orders.schemas import (
     PurchaseItemsDraftUpdate,
     PurchaseOrderCreate,
     PurchaseOrderDetailResponse,
@@ -21,7 +21,7 @@ from modules.orders.schemas import (
     SaleOrderListResponse,
     SaleOrderUpdate,
 )
-from modules.orders.service import (
+from app.modules.orders.service import (
     create_purchase_order_service,
     update_purchase_order_service,
     update_purchase_order_items_service,

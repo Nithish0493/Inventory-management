@@ -8,9 +8,9 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
-from modules.users.models import User
-from modules.partners.models import Supplier
-from modules.partners.schemas import SupplierCreate, SupplierResponse, SupplierUpdate
+from app.modules.users.models import User
+from app.modules.partners.models import Supplier
+from app.modules.partners.schemas import SupplierCreate, SupplierResponse, SupplierUpdate
 
 
 def get_supplier_with_audit(supplier_id: int, db: Session) -> Supplier:

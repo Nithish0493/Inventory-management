@@ -5,11 +5,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from app.database import get_db
-from authentication.dependencies import get_current_user, require_roles
-from modules.users.models import User
-from modules.inventory.models import Product, ProductCategory
-from modules.history.schemas import StockHistoryResponse
-from modules.inventory.schemas import (
+from app.authentication.dependencies import get_current_user, require_roles
+from app.modules.users.models import User
+from app.modules.inventory.models import Product, ProductCategory
+from app.modules.history.schemas import StockHistoryResponse
+from app.modules.inventory.schemas import (
     ProductCategoryCreate,
     ProductCategoryResponse,
     ProductCategoryUpdate,
@@ -17,7 +17,7 @@ from modules.inventory.schemas import (
     ProductResponse,
     ProductUpdate,
 )
-from modules.inventory.service import (
+from app.modules.inventory.service import (
     create_category_service,
     get_categories_service,
     get_category_service,
